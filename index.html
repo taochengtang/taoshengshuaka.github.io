@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>盛唐数卡 - 分销商加盟介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        /* 顶部横幅 */
+        .top-banner {
+            width: 100%;
+            background: linear-gradient(180deg, #2558f0 0%, #b648e8 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .top-banner::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 60px;
+            width: 100%;
+            height: 150px;
+            background: url('') repeat-x;
+            opacity: 0.15;
+        }
+        .top-banner h1 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .top-banner p {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        /* 套餐卡片容器 */
+        .package-section {
+            max-width: 1100px;
+            margin: -50px auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        .package-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            padding-bottom: 20px;
+        }
+        .card-header {
+            text-align: center;
+            padding: 20px 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .hot-tag {
+            background: #ff4d4f;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            float: right;
+            margin: -5px -5px 0 0;
+        }
+        .card-header h3 {
+            font-size: 15px;
+            color: #222;
+            margin-bottom: 6px;
+        }
+        .card-header .tip {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 12px;
+        }
+        .card-header .price {
+            font-size: 26px;
+            color: #ff4d4f;
+            font-weight: bold;
+        }
+        .buy-btn {
+            display:block;
+            width: 80%;
+            margin: 15px auto;
+            background: linear-gradient(90deg, #ffc371, #ff9a3c);
+            border: none;
+            border-radius: 20px;
+            color: white;
+            padding: 8px 0;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .feature-list {
+            padding: 0 20px;
+        }
+        .feature-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #555;
+            padding: 6px 0;
+        }
+        .check-yes {
+            color: #23c16b;
+        }
+        .check-no {
+            color: #ccc;
+        }
+
+        /* 模块通用标题 */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 30px;
+        }
+        .section-title h2 {
+            font-size: 18px;
+            color: #222;
+            margin-bottom: 6px;
+        }
+        .section-title p {
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* 四大优势模块 */
+        .advantage-wrap {
+            max-width: 1000px;
+            margin: 0 auto 60px;
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 25px;
+            padding: 0 20px;
+        }
+        .adv-item {
+            text-align: center;
+            padding:20px;
+        }
+        .adv-icon {
+            width: 45px;
+            height:45px;
+            border-radius:50%;
+            background:#eef3ff;
+            margin: 0 auto 12px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#2558f0;
+            font-size:20px;
+        }
+        .adv-item h4 {
+            font-size:13px;
+            color:#222;
+            margin-bottom:6px;
+        }
+        .adv-item p {
+            font-size:11px;
+            color:#888;
+            line-height:1.5;
+        }
+
+        /* 货源图标区 */
+        .icon-wrap {
+            max-width: 900px;
+            margin: 0 auto 60px;
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:35px;
+            padding:30px 20px;
+        }
+        .platform-icon {
+            width:36px;
+            height:36px;
+            border-radius:50%;
+            background:#f5f7fa;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:15px;
+        }
+
+        /* FAQ常见问题 */
+        .faq-wrap {
+            max-width:1000px;
+            margin: 0 auto 60px;
+            padding:0 20px;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:30px;
+        }
+        .faq-item h5 {
+            font-size:13px;
+            color:#2558f0;
+            margin-bottom:8px;
+            display:flex;
+            gap:6px;
+        }
+        .faq-item p {
+            font-size:12px;
+            color:#666;
+            line-height:1.6;
+        }
+
+        /* 底部加入模块 */
+        .join-banner {
+            width:100%;
+            background:#2558f0;
+            text-align:center;
+            padding:50px 20px;
+            color:white;
+        }
+        .join-banner h3 {
+            font-size:17px;
+            margin-bottom:20px;
+        }
+        .join-btn {
+            background:white;
+            color:#2558f0;
+            border:none;
+            padding:9px 28px;
+            border-radius:20px;
+            cursor:pointer;
+            font-weight:500;
+        }
+
+        /* 页脚 */
+        footer {
+            background:#191c25;
+            color:#888;
+            text-align:center;
+            padding:25px 10px;
+            font-size:11px;
+            line-height:1.8;
+        }
+
+        /* 侧边悬浮按钮 */
+        .side-float {
+            position:fixed;
+            right:15px;
+            top:40%;
+            display:flex;
+            flex-direction:column;
+            gap:8px;
+        }
+        .float-btn {
+            width:40px;
+            height:40px;
+            background:#4080ff;
+            border-radius:8px;
+            border:none;
+            color:white;
+            font-size:11px;
+            cursor:pointer;
+        }
+
+        /* 响应式适配 */
+        @media (max-width:900px) {
+            .package-section {
+                grid-template-columns: repeat(2,1fr);
+            }
+            .advantage-wrap {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+        @media (max-width:550px) {
+            .package-section {
+                grid-template-columns: 1fr;
+            }
+            .advantage-wrap {
+                grid-template-columns: 1fr;
+            }
+            .faq-wrap {
+                grid-template-columns:1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 右侧悬浮 -->
+    <div class="side-float">
+        <button class="float-btn">在线<br>客服</button>
+        <button class="float-btn">加入<br>QQ群</button>
+        <button class="float-btn">TOP<br>返回</button>
+    </div>
+
+    <!-- 顶部banner -->
+    <div class="top-banner">
+        <h1>分销商加盟介绍</h1>
+        <p>分销赚钱 · 电商对接 · 发展代理 · 品类齐全 · 专属客服 · 售后无忧</p>
+    </div>
+
+    <!-- 套餐卡片区 -->
+    <div class="package-section">
+        <!-- 专业分销商 -->
+        <div class="package-card">
+            <div class="card-header">
+                <h3>专业分销商</h3>
+                <div class="tip">终身有效<br>赠送钻石代理商</div>
+                <div class="price">¥128<span style="font-size:13px">元</span></div>
+                <button class="buy-btn" onclick="location.href='https://tct.ilmlm.com/ucenter/createvip'">立即开通</button>
+            </div>
+            <div class="feature-list">
+                <div class="feature-item"><span>独立平台站点</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>独立站点后台</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>赠送二级域名</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>自定义网站信息</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>自定义LOGO</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>自定义页眉</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>电商平台对接</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>外部API对接</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>无限发展用户</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>发展下级专业分销商</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>发展下级旗舰分销商</span><span class="check-no">○</span></div>
+                <div class="feature-item"><span>发展下级特供分销商</span><span class="check-no">○</span></div>
+                <div class="feature-item"><span>发展下级密价分销商</span><span class="check-no">○</span></div>
+                <div class="feature-item"><span>商品兑换功能</span><span class="check-no">○</span></div>
+                <div class="feature-item"><span>域名管理</span><span class="check-no">○</span></div>
+                <div class="feature-item"><span>商品自定义加价</span><span class="check-no">○</span></div>
+                <div class="feature-item"><span>用户等级管理</span><span class="check-no">○</span></div>
+                <div class="feature-item"><span>商品定价模板</span><span class="check-no">○</span></div>
+                <div class="feature-item"><span>网站DIY模板</span><span class="check-no">○</span></div>
+                <div class="feature-item"><span>赠送钻石代理商</span><span class="check-yes">●</span></div>
+            </div>
+        </div>
+
+        <!-- 旗舰分销商 -->
+        <div class="package-card">
+            <div class="card-header">
+                <h3>旗舰分销商</h3>
+                <div class="tip">终身有效<br>赠送至尊代理商</div>
+                <div class="price">¥218<span style="font-size:13px">元</span></div>
+                <button class="buy-btn" onclick="location.href='https://tct.ilmlm.com/ucenter/createvip'">立即开通</button>
+            </div>
+            <div class="feature-list">
+                <div class="feature-item"><span>独立平台站点</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>独立站点后台</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>赠送二级域名</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>自定义网站信息</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>自定义LOGO</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>自定义页眉</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>电商平台对接</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>外部API对接</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>无限发展用户</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>发展下级专业分销商</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>发展下级旗舰分销商</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>发展下级特供分销商</span><span class="check-no">○</span></div>
+                <div class="feature-item"><span>发展下级密价分销商</span><span class="check-no">○</span></div>
+                <div class="feature-item"><span>商品兑换功能</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>域名管理</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>商品自定义加价</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>用户等级管理</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>商品定价模板</span><span class="check-no">○</span></div>
+                <div class="feature-item"><span>网站DIY模板</span><span class="check-no">○</span></div>
+                <div class="feature-item"><span>赠送旗舰代理商</span><span class="check-yes">●</span></div>
+            </div>
+        </div>
+
+        <!-- 特供分销商 -->
+        <div class="package-card">
+            <div class="card-header">
+                <h3>特供分销商</h3>
+                <div class="tip">终身有效<br>赠送专供代理商</div>
+                <div class="price">¥298<span style="font-size:13px">元</span></div>
+                <button class="buy-btn" onclick="location.href='https://tct.ilmlm.com/ucenter/createvip'">立即开通</button>
+            </div>
+            <div class="feature-list">
+                <div class="feature-item"><span>独立平台站点</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>独立站点后台</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>赠送二级域名</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>自定义网站信息</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>自定义LOGO</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>自定义页眉</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>电商平台对接</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>外部API对接</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>无限发展用户</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>发展下级专业分销商</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>发展下级旗舰分销商</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>发展下级特供分销商</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>发展下级密价分销商</span><span class="check-no">○</span></div>
+                <div class="feature-item"><span>商品兑换功能</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>域名管理</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>商品自定义加价</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>用户等级管理</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>商品定价模板</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>网站DIY模板</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>赠送专供代理商</span><span class="check-yes">●</span></div>
+            </div>
+        </div>
+
+        <!-- 密价分销商 -->
+        <div class="package-card">
+            <div class="card-header">
+                <span class="hot-tag">推荐</span>
+                <h3>密价分销商</h3>
+                <div class="tip">终身有效<br>赠送密价代理商</div>
+                <div class="price">¥398<span style="font-size:13px">元</span></div>
+                <button class="buy-btn" onclick="location.href='https://tct.ilmlm.com/ucenter/createvip'">立即开通</button>
+            </div>
+            <div class="feature-list">
+                <div class="feature-item"><span>独立平台站点</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>独立站点后台</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>赠送二级域名</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>自定义网站信息</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>自定义LOGO</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>自定义页眉</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>电商平台对接</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>外部API对接</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>无限发展用户</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>全等级下级分销商开发</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>商品兑换功能</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>域名管理</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>商品自定义加价</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>用户等级管理</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>商品定价模板</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>网站DIY模板</span><span class="check-yes">●</span></div>
+                <div class="feature-item"><span>全站最高密价权限</span><span class="check-yes">●</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 专注数字化营销 -->
+    <div class="section-title">
+        <h2>专注数字化营销</h2>
+        <p>5000+商品皆可对接</p>
+    </div>
+    <div class="advantage-wrap">
+        <div class="adv-item">
+            <div class="adv-icon">🌐</div>
+            <h4>全渠道多终端覆盖</h4>
+            <p>PC、H5、公众号多端适配</p>
+        </div>
+        <div class="adv-item">
+            <div class="adv-icon">☁️</div>
+            <h4>多业务场景打通</h4>
+            <p>商品均可实现一键自动发货</p>
+        </div>
+        <div class="adv-item">
+            <div class="adv-icon">👑</div>
+            <h4>专业系统研发团队</h4>
+            <p>为您的系统数据安全保驾护航</p>
+        </div>
+        <div class="adv-item">
+            <div class="adv-icon">🔊</div>
+            <h4>优势售后运维服务</h4>
+            <p>专业服务指导、专属客服解答</p>
+        </div>
+    </div>
+
+    <!-- 货源品类 -->
+    <div class="section-title">
+        <h2>货源丰富，涵盖全品类</h2>
+        <p>多达千种数字权益商品，全品类覆盖，可满足不同行业、不同场景需求。</p>
+    </div>
+    <div class="icon-wrap">
+      <div class="platform-icon"><img src="https://bkimg.cdn.bcebos.com/pic/6c224f4a20a4462309f7e398376a650e0cf3d6ca79ba" style="width:28px;"></div>
+      <div class="platform-icon"><img src="https://img.icons8.com/color/48/iqiyi.png" style="width:28px;"></div>
+      <div class="platform-icon"><img src="https://img.icons8.com/?size=100&id=MGpISslxsxss&format=png&color=000000" style="width:28px;"></div>
+      <div class="platform-icon"><img src="https://syimg.3dmgame.com/uploadimg/ico/2024/0617/1718609158819302.png" style="width:28px;"></div>
+      <div class="platform-icon"><img src="https://img0.baidu.com/it/u=2799082837,4122377845&fm=253&fmt=auto&app=138&f=JPEG?w=667&h=500" style="width:28px;"></div>
+      <div class="platform-icon"><img src="https://img.icons8.com/color/48/taobao.png" style="width:28px;"></div>
+      <div class="platform-icon"><img src="https://img1.baidu.com/it/u=911753415,3347569296&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500" style="width:28px;"></div>
+      <div class="platform-icon"><img src="https://img2.baidu.com/it/u=614502126,3852502653&fm=253&app=138&f=JPEG?w=800&h=800" style="width:28px;"></div>
+      <div class="platform-icon"><img src="https://img0.baidu.com/it/u=3186524772,2952730185&fm=253&fmt=auto&app=120&f=JPEG?w=500&h=500" style="width:28px;"></div>
+      <div class="platform-icon"><img src="https://b0.bdstatic.com/565df7546323c43a291c5f6edb92f35c.jpg@h_1280" style="width:28px;"></div>
+      <div class="platform-icon"><img src="https://img2.baidu.com/it/u=1186079226,3265547007&fm=253&fmt=auto&app=138&f=JPEG?w=504&h=500" style="width:28px;"></div>
+    </div>
+
+    <!-- 常见问题 -->
+    <div class="section-title">
+        <h2>常见问题</h2>
+        <p>为您解决担忧，盛唐数卡势在必行！</p>
+    </div>
+    <div class="faq-wrap">
+        <div class="faq-item">
+            <h5>01、分销商和代理商有什么区别？</h5>
+            <p>代理商等级越高，拿货价格越低。分销商是开通属于自己的独立站点，另外赠送代理商等级权益。</p>
+        </div>
+        <div class="faq-item">
+            <h5>02、是否可以补差价升级分销商？</h5>
+            <p>平台支持补差价升级的，如需补差价升级请联系在线客服为您处理。</p>
+        </div>
+        <div class="faq-item">
+            <h5>03、如何实现电商自动发货？</h5>
+            <p>我们有专门电商自动发货教程，可联系平台在线客服获取。</p>
+        </div>
+        <div class="faq-item">
+            <h5>04、售后问题如何反馈？</h5>
+            <p>可联系平台在线客服或企业微信，我们将第一时间为您处理。</p>
+        </div>
+    </div>
+
+    <!-- 底部加入 -->
+    <div class="join-banner">
+        <h3>盛唐数卡，全体员工欢迎您的加入！</h3>
+        <button class="join-btn" onclick="location.href='https://tct.ilmlm.com/ucenter/createvip'">加入我们</button>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        © 2026 盛唐数卡 版权所有<br>
+        增值电信业务经营许可证 | 相关备案编号
+    </footer>
+</body>
+</html>
